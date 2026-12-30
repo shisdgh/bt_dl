@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PipZero 蓝牙固件传输</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <h1>PipZero 蓝牙固件传输</h1>
+      <p class="sub">通过 BLE 向设备发送 app1 固件（Espressif BLE OTA 协议）</p>
+    </header>
+
+    <div id="support" class="notice hidden" role="alert"></div>
+
+    <section class="card">
+      <h2><span class="step">1</span> 连接设备</h2>
+      <p class="desc">先在设备上打开 <strong>APPS → BT DL</strong>，页面会显示广播名 <code>pipzero-s1-xxxx</code>。</p>
+      <div class="row">
+        <button id="connectBtn" class="btn primary" type="button">搜索并连接</button>
+        <span id="deviceInfo" class="muted">未连接</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">2</span> 选择固件</h2>
+      <input id="fileInput" type="file" accept=".bin,application/octet-stream">
+      <div id="fileInfo" class="file-info muted">未选择文件</div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">3</span> 传输</h2>
+      <div class="row">
+        <button id="startBtn" class="btn primary" type="button" disabled>开始传输</button>
+        <button id="cancelBtn" class="btn danger" type="button" disabled>取消</button>
+      </div>
+      <div class="progress" aria-label="传输进度">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="percent">0%</span>
+        <span id="progressText" class="muted"></span>
+      </div>
+      <p id="status" class="status" role="status">等待操作</p>
+    </section>
+
+    <section class="card log-card">
+      <h2>日志</h2>
+      <pre id="log" class="log"></pre>
+    </section>
+
+    <details class="help">
+      <summary>浏览器支持与使用说明</summary>
+      <ul>
+        <li>网页必须通过 <strong>HTTPS</strong> 或 <code>localhost</code> 打开，且需要浏览器支持 Web Bluetooth。</li>
+        <li>电脑：Chrome / Edge（Linux 可能需要开启 chrome://flags 中的实验性 Web 平台功能）。Firefox、Safari 不支持。</li>
+        <li>Android：Chrome 可直接使用，需要授予“附近设备”权限。iOS 的 Safari/Chrome 均不支持，可用 Bluefy 等支持 Web Bluetooth 的浏览器打开本页。</li>
+        <li>固件文件只在浏览器本地读取并通过蓝牙发送到设备，不会上传到任何服务器。</li>
+        <li>传输期间请保持页面在前台、屏幕常亮；完成后设备会校验并写入 TF 卡，随后自动重启进入 app1。</li>
+        <li>保存到 TF 卡的文件名由镜像内的版本字段生成（例如 <code>PIP0APP1-myapp-1.0.0.bin</code>）。</li>
+      </ul>
+    </details>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

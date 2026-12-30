@@ -1,0 +1,214 @@
+:root {
+  color-scheme: dark;
+  --bg: #0c0a08;
+  --bg-grad: #17110a;
+  --card: #17130f;
+  --border: #3c3123;
+  --text: #dccba9;
+  --dim: #9b8664;
+  --accent: #d6bc90;
+  --accent-hi: #eedcb8;
+  --orange: #c8713a;
+  --red: #b5523b;
+  --green: #7fa865;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: linear-gradient(180deg, var(--bg-grad), var(--bg));
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.55;
+  padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 16px) env(safe-area-inset-bottom, 24px) env(safe-area-inset-left, 16px);
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px 0 40px;
+}
+
+.hero h1 {
+  margin: 0 0 4px;
+  font-size: 1.55rem;
+  letter-spacing: 0.02em;
+  color: var(--accent-hi);
+}
+
+.sub {
+  margin: 0 0 18px;
+  color: var(--dim);
+  font-size: 0.92rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  color: var(--accent-hi);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.desc, .muted { color: var(--dim); font-size: 0.9rem; }
+.desc { margin: 0 0 12px; }
+code {
+  font-family: var(--mono);
+  color: var(--accent);
+  background: rgba(214, 188, 144, 0.08);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 9px 16px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: #221b14;
+  color: var(--text);
+  cursor: pointer;
+  min-height: 40px;
+}
+
+.btn.primary {
+  border-color: var(--accent);
+  color: var(--accent-hi);
+  background: rgba(214, 188, 144, 0.12);
+}
+
+.btn.danger {
+  border-color: var(--red);
+  color: #f0c3b8;
+  background: rgba(181, 82, 59, 0.15);
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.btn:not(:disabled):active { transform: translateY(1px); }
+
+input[type="file"] {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.file-info { word-break: break-all; }
+.file-info.ok { color: var(--green); }
+.file-info.bad { color: var(--orange); }
+
+.progress {
+  height: 12px;
+  border-radius: 6px;
+  background: #281f16;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin: 14px 0 6px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--orange), var(--accent));
+  transition: width 0.15s linear;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.status {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--accent-hi);
+  word-break: break-word;
+}
+
+.status.error { color: #f0a58f; }
+.status.ok { color: var(--green); }
+
+.notice {
+  border: 1px solid var(--orange);
+  background: rgba(200, 113, 58, 0.12);
+  color: #f2c7a8;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 0.92rem;
+}
+
+.hidden { display: none; }
+
+.log-card h2 { margin-bottom: 8px; }
+
+.log {
+  margin: 0;
+  max-height: 220px;
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--dim);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.help {
+  color: var(--dim);
+  font-size: 0.88rem;
+  padding: 0 4px;
+}
+.help summary { cursor: pointer; color: var(--accent); margin-bottom: 8px; }
+.help ul { padding-left: 20px; margin: 0; }
+.help li { margin-bottom: 6px; }
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 1.35rem; }
+  .card { padding: 14px; }
+  .btn { flex: 1 1 auto; }
+}
